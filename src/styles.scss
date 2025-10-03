@@ -1,1 +1,8 @@
 /* You can add global styles to this file, and also import other style files */
+/* src/styles.scss */
+
+// Importa o Bootstrap globalmente
+@import "bootstrap/scss/bootstrap"; 
+
+/* Se o seu arquivo for CSS (e não SCSS), use o caminho para o arquivo CSS compilado: */
+/* @import "node_modules/bootstrap/dist/css/bootstrap.min.css"; */

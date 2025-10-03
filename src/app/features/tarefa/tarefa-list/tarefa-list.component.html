@@ -1,0 +1,40 @@
+<div class="container">
+  <h1>Gerenciador de Tarefas Angular</h1>
+
+  <div class="input-group mb-3">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Adicionar nova tarefa..."
+      [(ngModel)]="novaTarefaTitulo"
+      (keyup.enter)="adicionarTarefa()"
+    >
+    <button class="btn btn-primary" (click)="adicionarTarefa()">
+      Adicionar
+    </button>
+  </div>
+
+  <ul class="list-group">
+    <li
+      *ngFor="let tarefa of tarefas"
+      class="list-group-item d-flex justify-content-between align-items-center"
+      [class.concluida]="tarefa.concluida"
+    >
+      <div class="form-check">
+        <input
+          type="checkbox"
+          class="form-check-input"
+          [checked]="tarefa.concluida"
+          (change)="alternarConclusao(tarefa)"
+        >
+        <span [class.text-decoration-line-through]="tarefa.concluida">
+          {{ tarefa.titulo }}
+        </span>
+      </div>
+
+      <button class="btn btn-danger btn-sm" (click)="removerTarefa(tarefa.id)">
+        X
+      </button>
+    </li>
+  </ul>
+</div>
